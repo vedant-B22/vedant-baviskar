@@ -27,7 +27,7 @@ export function GoldenHourWorld({
     <section
       id="world-golden-hour"
       aria-label="World 5: Golden Hour — The Summer of Seventeen"
-      className="relative overflow-hidden bg-[#f6efe2] px-4 py-24 text-[#2b1e16] sm:px-10 sm:py-28 lg:pr-28"
+      className="relative overflow-hidden bg-[#f6efe2] px-4 py-24 text-[#2b1e16] sm:px-10 sm:py-28 lg:pr-44"
     >
       {/* Warm sunlight radial glow + film grain */}
       <div

@@ -20,6 +20,7 @@ interface WorldMapHUDProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
   onOpenCommand: () => void;
+  onOpenSecretRoom: () => void;
 }
 
 export function WorldMapHUD({
@@ -30,6 +31,7 @@ export function WorldMapHUD({
   soundEnabled,
   onToggleSound,
   onOpenCommand,
+  onOpenSecretRoom,
 }: WorldMapHUDProps) {
   const { found, total, justFound } = useEasterEggs();
   const isLightWorld = activeWorld === "golden-hour" && !recruiterMode;
@@ -163,19 +165,21 @@ export function WorldMapHUD({
             );
           })}
 
-          <div
-            className={`mt-2 flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-world text-[10px] ${
+          <button
+            type="button"
+            onClick={onOpenSecretRoom}
+            className={`mt-2 flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono-world text-[10px] transition ${
               isLightWorld
-                ? "border-[#2b1e16]/15 bg-[#f6efe2]/80 text-[#785c48]"
-                : "border-white/10 bg-black/50 text-[#8891a5]"
+                ? "border-[#2b1e16]/15 bg-[#f6efe2]/80 text-[#785c48] hover:border-[#d97706]"
+                : "border-white/10 bg-black/50 text-[#8891a5] hover:border-[#b6ff3c]"
             }`}
-            title="Hidden easter eggs discovered across worlds"
+            title="Inspect hidden world relics & Secret Room"
           >
             <Sparkles className="h-2.5 w-2.5 text-[#d97706]" />
             <span>
               {found.length}/{total}
             </span>
-          </div>
+          </button>
         </nav>
       )}
 

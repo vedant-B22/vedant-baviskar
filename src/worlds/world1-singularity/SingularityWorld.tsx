@@ -130,7 +130,7 @@ export function SingularityWorld({
                 onClick={onJumpNext}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#b6ff3c] px-4 py-2 text-xs font-semibold text-[#05060b] transition hover:brightness-110"
               >
-                <span>Enter Golden Hour</span>
+                <span>Enter the Atelier</span>
                 <ArrowDown className="h-3.5 w-3.5" />
               </button>
               <a
