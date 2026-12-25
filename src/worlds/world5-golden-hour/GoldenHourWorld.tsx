@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   BookOpen,
   Flower2,
-  MapPin,
   RotateCw,
   Star,
 } from "lucide-react";
@@ -19,7 +18,6 @@ export function GoldenHourWorld({
   webglSupported: boolean;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeChapter, setActiveChapter] = useState(0);
   const { discover, found } = useEasterEggs();
   const eggFound = found.includes("egg-golden-hour");
 
@@ -51,7 +49,7 @@ export function GoldenHourWorld({
             </h2>
             <p className="mt-2 max-w-xl text-sm text-[#6b4f3b] sm:text-base">
               {BOOK_DATA.subtitle}. Drag to rotate the paperback in 3D, or open
-              the cover and follow the six stops along the summer road.
+              the cover.
             </p>
           </div>
 
@@ -72,7 +70,7 @@ export function GoldenHourWorld({
           </button>
         </div>
 
-        {/* Main 3D Book + Summer Road Chapters */}
+        {/* Main 3D Book + Spoiler-free Details & CTAs */}
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
           {/* 3D Book Stage */}
           <div className="lg:col-span-6">
@@ -107,46 +105,23 @@ export function GoldenHourWorld({
             </div>
           </div>
 
-          {/* Summer Road Chapters + CTAs */}
-          <div className="space-y-8 lg:col-span-6">
-            <div>
-              <h3 className="font-mono-world text-xs tracking-widest text-[#b45309] uppercase">
-                Places Along the Summer Road
+          {/* Editorial Note & Links */}
+          <div className="space-y-6 lg:col-span-6">
+            <div className="rounded-3xl border border-[#2b1e16]/10 bg-white/55 p-6 backdrop-blur-sm">
+              <p className="font-mono-world text-xs tracking-widest text-[#b45309] uppercase">
+                Self-Published Novel
+              </p>
+              <h3 className="font-serif-world mt-2 text-3xl font-semibold">
+                {BOOK_DATA.title}
               </h3>
-              <ol className="mt-4 space-y-2.5">
-                {BOOK_DATA.chapters.map((ch, idx) => {
-                  const selected = idx === activeChapter;
-                  return (
-                    <li key={ch.number}>
-                      <button
-                        type="button"
-                        onClick={() => setActiveChapter(idx)}
-                        className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3 text-left transition ${
-                          selected
-                            ? "border-[#b45309]/50 bg-white/85 shadow-sm"
-                            : "border-[#2b1e16]/10 bg-white/40 hover:bg-white/65"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span className="font-mono-world text-xs text-[#b45309]">
-                            {ch.number}
-                          </span>
-                          <span className="font-serif-world text-xl font-semibold">
-                            {ch.title}
-                          </span>
-                        </div>
-                        <span className="inline-flex items-center gap-1 font-mono-world text-[11px] text-[#785c48]">
-                          <MapPin className="h-3 w-3 text-[#d97706]" />
-                          {ch.mile}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
+              <p className="mt-3 text-sm leading-relaxed text-[#5c4332]">
+                Available in both paperback and e-book editions. No spoilers
+                here — pick up a copy to step onto the summer road yourself, or
+                share your thoughts with a review on Amazon.
+              </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="flex flex-wrap gap-3 pt-1">
               <a
                 href={BOOK_DATA.links.amazonBuy}
                 target="_blank"
