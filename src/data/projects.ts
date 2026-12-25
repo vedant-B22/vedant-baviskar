@@ -99,6 +99,32 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: "https://github.com/vedant-B22/Vesa-Comset",
   },
   {
+    id: "scamshield-ai",
+    title: "ScamShield AI",
+    eyebrow: "PROMPTWARS · AI SAFETY",
+    categories: ["Hackathons", "AI"],
+    problem:
+      "Digital fraud, phishing links, and social engineering messages target everyday users faster than manual verification.",
+    built:
+      "Built an AI-powered scam detection & threat analysis companion for PromptWars, analyzing suspicious messages and URLs in real time.",
+    stack: ["Next.js", "Gemini", "TypeScript"],
+    featured: true,
+    githubUrl: "https://github.com/vedant-B22/scamshield-ai-promptwars",
+  },
+  {
+    id: "jashn",
+    title: "Jashn",
+    eyebrow: "EVENT & CELEBRATION PLATFORM",
+    categories: ["SaaS", "Web & Clients"],
+    problem:
+      "Organizing cultural and community events often fragments RSVPs, schedules, and guest experiences.",
+    built:
+      "Crafted a modern event & celebration platform with rich visual storytelling and seamless coordination flows.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    featured: true,
+    githubUrl: "https://github.com/vedant-B22/jashn",
+  },
+  {
     id: "speaky-spooky",
     title: "Speaky-Spooky",
     eyebrow: "FULL-STACK PLATFORM",

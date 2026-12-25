@@ -172,9 +172,22 @@ export function AssemblyWorld() {
                 <Users className="h-5 w-5 text-[#60a5fa]" />
                 {node.title}
               </h3>
+              <p className="mt-1 font-mono-world text-[11px] text-[#60a5fa]">
+                {node.period}
+              </p>
               <p className="mt-2 text-sm leading-relaxed text-[#cbd5e1]">
                 {node.summary}
               </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {node.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-emerald-400/20 bg-emerald-500/10 px-2.5 py-0.5 font-mono-world text-[10px] text-[#34d399]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </article>
           ))}
         </div>

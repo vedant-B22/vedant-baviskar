@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Radio, Send } from "lucide-react";
+import { ArrowUpRight, Check, CheckCircle2, Copy, Radio, Send } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { BOOK_DATA } from "@/data/book";
 import { useEasterEggs } from "@/shell/EasterEggContext";
@@ -12,6 +12,35 @@ export function SignalWorld() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [beamFired, setBeamFired] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [istTime, setIstTime] = useState("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      setIstTime(
+        new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date())
+      );
+    };
+    updateClock();
+    const t = window.setInterval(updateClock, 1000);
+    return () => window.clearInterval(t);
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Clipboard may be unavailable in restricted contexts
+    }
+  };
 
   const { discover, found } = useEasterEggs();
   const eggFound = found.includes("egg-signal");
@@ -33,7 +62,7 @@ export function SignalWorld() {
     <section
       id="world-signal"
       aria-label="World 8: The Signal Tower — Contact"
-      className="relative overflow-hidden bg-[#04060c] px-4 py-24 text-[#f1f5f9] sm:px-10 sm:py-32 lg:pr-44"
+      className="relative overflow-hidden bg-[#04060c] px-4 py-24 text-[#f1f5f9] sm:px-10 sm:py-32 lg:pr-56"
     >
       {/* Quiet night sky starfield glow */}
       <div
@@ -161,10 +190,33 @@ export function SignalWorld() {
 
           {/* All Links */}
           <div className="space-y-4 lg:col-span-5">
-            <div className="rounded-3xl border border-white/15 bg-white/[0.03] p-6">
-              <h3 className="font-mono-world text-xs tracking-wider text-[#38bdf8] uppercase">
-                Direct Channels
-              </h3>
+            <div className="rounded-3xl border border-white/15 bg-white/[0.03] p-6 backdrop-blur-md">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-mono-world text-xs tracking-wider text-[#38bdf8] uppercase">
+                  Direct Channels
+                </h3>
+                {istTime && (
+                  <span className="font-mono-world text-[11px] text-[#94a3b8]">
+                    PUNE IST · {istTime}
+                  </span>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="mt-3 flex w-full items-center justify-between rounded-xl border border-[#38bdf8]/30 bg-[#38bdf8]/10 px-4 py-2.5 font-mono-world text-xs text-[#e2e8f0] transition hover:bg-[#38bdf8]/20"
+              >
+                <span>{PROFILE.email}</span>
+                {copied ? (
+                  <span className="inline-flex items-center gap-1 text-[#b6ff3c]">
+                    <Check className="h-3.5 w-3.5" /> Copied
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-[#38bdf8]">
+                    <Copy className="h-3.5 w-3.5" /> Copy
+                  </span>
+                )}
+              </button>
               <div className="mt-4 space-y-2.5">
                 {PROFILE.links.map((link) => (
                   <a

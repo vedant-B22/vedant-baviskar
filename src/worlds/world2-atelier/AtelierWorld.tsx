@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Layers, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Flame, Layers, Sparkles, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { useEasterEggs } from "@/shell/EasterEggContext";
@@ -11,11 +11,23 @@ const ATELIER_WORK_IDS = [
   "verre-watches",
   "caffeine-addict",
   "cenere-pizza",
+  "property-page",
   "ssk-engineering",
+  "jashn",
 ];
+
+const PANEL_ACCENTS: Record<string, string> = {
+  "verre-watches": "from-amber-400/20 via-slate-900/60 to-transparent",
+  "caffeine-addict": "from-orange-500/20 via-stone-900/60 to-transparent",
+  "cenere-pizza": "from-rose-500/20 via-neutral-900/60 to-transparent",
+  "property-page": "from-emerald-400/20 via-slate-900/60 to-transparent",
+  "ssk-engineering": "from-sky-400/20 via-slate-900/60 to-transparent",
+  jashn: "from-violet-400/20 via-indigo-950/60 to-transparent",
+};
 
 export function AtelierWorld() {
   const [selected, setSelected] = useState<ProjectItem | null>(null);
+  const [activeService, setActiveService] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const { discover, found } = useEasterEggs();
   const eggFound = found.includes("egg-atelier");
@@ -42,7 +54,18 @@ export function AtelierWorld() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
-          background: `radial-gradient(640px circle at ${mousePos.x}% ${mousePos.y}%, rgba(56, 189, 248, 0.14), rgba(226, 232, 240, 0.04) 40%, transparent 70%)`,
+          background: `radial-gradient(720px circle at ${mousePos.x}% ${mousePos.y}%, rgba(56, 189, 248, 0.16), rgba(226, 232, 240, 0.05) 38%, transparent 72%)`,
+        }}
+      />
+
+      {/* Subtle architectural grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
         }}
       />
 
@@ -52,7 +75,7 @@ export function AtelierWorld() {
             <p className="font-mono-world text-xs tracking-widest text-[#38bdf8] uppercase">
               02 · The Design Atelier · {PROFILE.agency.role}
             </p>
-            <h2 className="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">
+            <h2 className="mt-2 bg-gradient-to-r from-white via-[#e2e8f0] to-[#38bdf8] bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
               {PROFILE.agency.name}
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#94a3b8]">
@@ -66,7 +89,7 @@ export function AtelierWorld() {
               onClick={() => discover("egg-atelier")}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono-world text-xs transition ${
                 eggFound
-                  ? "border-[#38bdf8]/60 bg-[#38bdf8]/15 text-[#38bdf8]"
+                  ? "border-[#38bdf8]/60 bg-[#38bdf8]/15 text-[#38bdf8] shadow-[0_0_20px_rgba(56,189,248,0.25)]"
                   : "border-white/15 bg-white/5 text-[#94a3b8] hover:border-[#38bdf8]/50 hover:text-[#38bdf8]"
               }`}
               title="World 2 Relic"
@@ -86,52 +109,91 @@ export function AtelierWorld() {
           </div>
         </div>
 
-        {/* Services Strip */}
-        <div className="mt-8 flex flex-wrap gap-2">
-          {PROFILE.agency.services.map((service) => (
-            <span
-              key={service}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono-world text-xs text-[#e2e8f0] backdrop-blur-md"
-            >
-              <Layers className="h-3 w-3 text-[#38bdf8]" />
-              {service}
-            </span>
-          ))}
+        {/* Founder Origin Strip */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.04] to-[#38bdf8]/[0.05] px-5 py-3.5 backdrop-blur-md">
+          <div className="flex items-center gap-3">
+            <Flame className="h-4 w-4 shrink-0 text-[#38bdf8]" />
+            <p className="text-xs text-[#cbd5e1] sm:text-sm">
+              <span className="font-semibold text-white">Origin Story:</span>{" "}
+              Started entrepreneurship at 16 with{" "}
+              <span className="text-[#38bdf8]">Sharara Fashion</span> (luxury
+              e-commerce), now scaling{" "}
+              <span className="text-white font-medium">Vesa Studios</span>{" "}
+              across brand, 3D web &amp; AI automation.
+            </p>
+          </div>
+          <span className="font-mono-world text-[11px] text-[#94a3b8]">
+            EST. MAR 2026 · GLOBAL
+          </span>
         </div>
 
-        {/* Floating Glass & Chrome Brand Panels */}
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+        {/* Interactive Services Strip */}
+        <div className="mt-6 flex flex-wrap gap-2">
+          {PROFILE.agency.services.map((service) => {
+            const active = activeService === service;
+            return (
+              <button
+                key={service}
+                type="button"
+                onClick={() =>
+                  setActiveService(active ? null : service)
+                }
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono-world text-xs backdrop-blur-md transition ${
+                  active
+                    ? "border-[#38bdf8] bg-[#38bdf8]/20 text-white shadow-[0_0_16px_rgba(56,189,248,0.25)]"
+                    : "border-white/15 bg-white/[0.04] text-[#e2e8f0] hover:border-[#38bdf8]/50"
+                }`}
+              >
+                <Layers className="h-3 w-3 text-[#38bdf8]" />
+                {service}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Client Showcase Panels */}
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {clientPanels.map((panel, idx) => (
             <motion.button
               key={panel.id}
               type="button"
-              onClick={() => setSelected(panel)}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.05 }}
+              transition={{ duration: 0.3, delay: idx * 0.04 }}
               whileHover={{ y: -6, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 260, damping: 20 }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-transparent p-6 text-left backdrop-blur-xl"
+              onClick={() => setSelected(panel)}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/12 bg-white/[0.03] p-6 text-left backdrop-blur-md transition hover:border-[#38bdf8]/50 hover:shadow-[0_20px_50px_rgba(56,189,248,0.12)]"
             >
-              <div className="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-[#38bdf8]/10 blur-2xl transition duration-500 group-hover:scale-150 group-hover:bg-[#38bdf8]/20" />
-              <div className="flex items-center justify-between">
-                <span className="font-mono-world text-[11px] tracking-wider text-[#38bdf8]">
-                  PANEL 0{idx + 1} · {panel.eyebrow}
-                </span>
-                <span className="font-mono-world text-[11px] text-[#94a3b8] group-hover:text-white">
-                  Unfold →
-                </span>
-              </div>
-              <div className="mt-6">
-                <h3 className="text-2xl font-bold tracking-tight">
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-br opacity-50 transition-opacity group-hover:opacity-90 ${
+                  PANEL_ACCENTS[panel.id] ??
+                  "from-sky-500/15 via-transparent to-transparent"
+                }`}
+              />
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-world text-[10px] tracking-widest text-[#38bdf8] uppercase">
+                    {panel.eyebrow}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-[#94a3b8] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                </div>
+                <h3 className="mt-3 text-xl font-bold tracking-tight text-white">
                   {panel.title}
                 </h3>
-                <p className="mt-2 text-sm text-[#cbd5e1]">{panel.built}</p>
+                <p className="mt-2 text-xs leading-relaxed text-[#cbd5e1]">
+                  {panel.built}
+                </p>
               </div>
-              <div className="mt-5 flex flex-wrap gap-1.5">
-                {panel.stack.map((s) => (
+
+              <div className="relative z-10 mt-6 flex flex-wrap gap-1.5">
+                {panel.stack.map((tech) => (
                   <span
-                    key={s}
-                    className="rounded-md border border-white/10 bg-black/30 px-2 py-0.5 font-mono-world text-[11px] text-[#cbd5e1]"
+                    key={tech}
+                    className="rounded-md border border-white/10 bg-black/30 px-2 py-0.5 font-mono-world text-[10px] text-[#94a3b8]"
                   >
-                    {s}
+                    {tech}
                   </span>
                 ))}
               </div>
@@ -140,31 +202,28 @@ export function AtelierWorld() {
         </div>
       </div>
 
-      {/* Unfolded Case Study Modal */}
+      {/* Case Study Modal */}
       <AnimatePresence>
         {selected && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-modal="true"
-              aria-label={`${selected.title} case study`}
-              className="w-full max-w-lg rounded-3xl border border-white/20 bg-[#10131b] p-6 text-[#f5f6fa] shadow-2xl"
+              className="w-full max-w-lg rounded-3xl border border-white/15 bg-[#10131a] p-6 text-[#f5f6fa] shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="font-mono-world text-xs text-[#38bdf8]">
+                  <p className="font-mono-world text-[11px] text-[#38bdf8] uppercase">
                     {selected.eyebrow}
-                  </span>
+                  </p>
                   <h3 className="mt-1 text-2xl font-bold">{selected.title}</h3>
                 </div>
                 <button
@@ -176,32 +235,41 @@ export function AtelierWorld() {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="mt-5 space-y-3 text-sm text-[#cbd5e1]">
+
+              <div className="mt-5 space-y-4 text-sm text-[#cbd5e1]">
                 <div>
-                  <div className="font-mono-world text-[11px] text-[#94a3b8] uppercase">
-                    Brief
-                  </div>
-                  <p className="mt-1">{selected.problem}</p>
+                  <span className="font-mono-world text-[11px] text-[#94a3b8] uppercase">
+                    Challenge
+                  </span>
+                  <p className="mt-1 leading-relaxed">{selected.problem}</p>
                 </div>
                 <div>
-                  <div className="font-mono-world text-[11px] text-[#94a3b8] uppercase">
-                    Execution
-                  </div>
-                  <p className="mt-1">{selected.built}</p>
+                  <span className="font-mono-world text-[11px] text-[#94a3b8] uppercase">
+                    Solution
+                  </span>
+                  <p className="mt-1 leading-relaxed">{selected.built}</p>
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {selected.stack.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono-world text-xs text-[#38bdf8]"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                <span className="font-mono-world text-xs text-[#94a3b8]">
-                  Vesa Studios Client Panel
-                </span>
+
+              <div className="mt-6 flex justify-end gap-2">
                 {selected.githubUrl && (
                   <a
                     href={selected.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#38bdf8] px-4 py-2 text-xs font-semibold text-[#0b0c10]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#38bdf8] px-4 py-2 text-xs font-semibold text-[#0b0c10] hover:brightness-110"
                   >
-                    <span>Repository</span>
+                    <span>View Repository</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 )}

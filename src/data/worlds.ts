@@ -59,7 +59,7 @@ export const WORLDS: WorldMeta[] = [
     transitionToNext: "Ink Flood",
     easterEggId: "egg-atelier",
     easterEggHint: "Ripple the hidden chrome seal in the studio.",
-    status: "coming-soon",
+    status: "ready",
   },
   {
     index: 3,
@@ -76,7 +76,7 @@ export const WORLDS: WorldMeta[] = [
     transitionToNext: "Warp Jump",
     easterEggId: "egg-shipyard",
     easterEggHint: "Dock with the unmarked Vector beacon.",
-    status: "coming-soon",
+    status: "ready",
   },
   {
     index: 4,
@@ -93,7 +93,7 @@ export const WORLDS: WorldMeta[] = [
     transitionToNext: "Page Burn into Sunlight",
     easterEggId: "egg-colosseum",
     easterEggHint: "Ignite the secret gate at the end of the track.",
-    status: "coming-soon",
+    status: "ready",
   },
   {
     index: 5,
@@ -127,7 +127,7 @@ export const WORLDS: WorldMeta[] = [
     transitionToNext: "Rib Extrusion",
     easterEggId: "egg-assembly",
     easterEggHint: "Connect all three founding nodes in one sweep.",
-    status: "coming-soon",
+    status: "ready",
   },
   {
     index: 7,
@@ -144,7 +144,7 @@ export const WORLDS: WorldMeta[] = [
     transitionToNext: "Skyward Opening",
     easterEggId: "egg-archive",
     easterEggHint: "Tilt the earliest holographic folio.",
-    status: "coming-soon",
+    status: "ready",
   },
   {
     index: 8,
@@ -161,6 +161,6 @@ export const WORLDS: WorldMeta[] = [
     transitionToNext: "Return to Orbit",
     easterEggId: "egg-signal",
     easterEggHint: "Send a Morse ping from the beacon.",
-    status: "coming-soon",
+    status: "ready",
   },
 ];
